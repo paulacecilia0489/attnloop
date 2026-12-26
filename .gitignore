@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Trained models and recordings are derived from someone's EEG: keep them out of git
+*.pkl
+*.fif
+*.edf
+*.bdf
+*.xdf
+data/

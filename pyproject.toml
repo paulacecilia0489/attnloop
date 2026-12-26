@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attnloop"
+version = "0.1.0"
+description = "Real-time closed-loop EEG attention-drop detection with BrainFlow, MNE-LSL and Riemannian classifiers"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["eeg", "bci", "neurofeedback", "brainflow", "lsl", "riemannian-geometry", "real-time"]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "scikit-learn>=1.5,<1.14",
+    "brainflow>=5.12",
+    "mne-lsl>=1.15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "pyriemann>=0.12"]  # pyriemann: reference for the kernel tests
+
+[project.scripts]
+attnloop = "attnloop.cli:main"
+
+[tool.setuptools]
+packages = ["attnloop"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"benchmarks/*" = ["E402"]  # sys.path / BLAS threads must be set before imports
+"tests/*" = ["E402"]
