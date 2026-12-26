@@ -19,6 +19,17 @@ stimulus, game or cue can react to. Built on [BrainFlow](https://brainflow.org),
 > recordings from people. It is not a medical or safety device; don't use it to monitor drivers,
 > operators or patients.
 
+![One live run on simulated EEG: the decoder's attention-drop probability over time, above bars showing the true and decoded states](docs/demo.png)
+
+*One live run using the [quick start](#quick-start) settings on simulated EEG. The decoded state (orange) found all four drops,
+but a few seconds late and with one false alarm. Gaps in the line are rejected windows. See [Results](#results) for scores across ten simulated heads.*
+
+## Why it exists
+
+Experiments and games that respond to attention need a decoder that uses only past data, ignores blinks and muscle
+bursts, and measures its own delay. attnloop puts those pieces in one small, readable pipeline that anyone can try
+without a headset.
+
 ## How it works
 
 ```mermaid
@@ -150,6 +161,7 @@ How to read this:
   numbers to carry over to people.
 
 Reproduce with `python benchmarks/simulated_accuracy.py`, which takes several minutes. Use `--heads 3` for a quick look.
+The figure at the top comes from `python benchmarks/demo_figure.py`, which needs matplotlib.
 
 ## Tuning
 
