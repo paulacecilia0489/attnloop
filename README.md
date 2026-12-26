@@ -19,6 +19,10 @@ stimulus, game or cue can react to. Built on [BrainFlow](https://brainflow.org),
 > recordings from people. It is not a medical or safety device; don't use it to monitor drivers,
 > operators or patients.
 
+> [!NOTE]
+> **Built with AI assistance.** The initial code, tests and documentation were written by Claude (Anthropic),
+> working from my prompts and direction.
+
 ![One live run on simulated EEG: the decoder's attention-drop probability over time, above bars showing the true and decoded states](docs/demo.png)
 
 *One live run using the [quick start](#quick-start) settings on simulated EEG. The decoded state (orange) found all four drops,
